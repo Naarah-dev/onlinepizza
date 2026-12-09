@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+PrecompiledWeb/
+src/OnlinePizza.Web/Bin/*.dll
+src/OnlinePizza.Web/Bin/*.pdb
+src/OnlinePizza.Web/Images/uploads/*
+!src/OnlinePizza.Web/Images/uploads/.gitkeep
+
+# Hosting deploy kit: contains the hosting DB password, machineKey and account list - never commit
+deploy/

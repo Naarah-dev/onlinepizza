@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- C# class library (backend) for OnlinePizza. Target: .NET Framework 4.8 -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>OnlinePizza.Data</RootNamespace>
+    <AssemblyName>OnlinePizza.Data</AssemblyName>
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- MySql.Data 8.0.33: needed for MySQL 8.0.30+ hosting (utf8mb3 charset); also works with XAMPP MariaDB -->
+    <PackageReference Include="MySql.Data" Version="8.0.33" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <!-- After every build, copy the library and MySql.Data.dll into the web site's Bin folder -->
+  <Target Name="CopyToWebBin" AfterTargets="Build">
+    <ItemGroup>
+      <WebBinFiles Include="$(OutDir)*.dll" />
+    </ItemGroup>
+    <Copy SourceFiles="@(WebBinFiles)" DestinationFolder="$(MSBuildProjectDirectory)\..\OnlinePizza.Web\Bin" SkipUnchangedFiles="true" />
+  </Target>
+</Project>

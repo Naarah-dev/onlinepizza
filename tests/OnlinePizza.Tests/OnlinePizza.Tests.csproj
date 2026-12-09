@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- MSTest project: white-box unit tests (no DB) and integration tests (repositories against the onlinepizza_test DB). -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>7.3</LangVersion>
+    <RootNamespace>OnlinePizza.Tests</RootNamespace>
+    <AssemblyName>OnlinePizza.Tests</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.11.1" />
+    <PackageReference Include="MSTest.TestAdapter" Version="3.6.4" />
+    <PackageReference Include="MSTest.TestFramework" Version="3.6.4" />
+    <PackageReference Include="Microsoft.NETFramework.ReferenceAssemblies" Version="1.0.3" PrivateAssets="all" />
+  </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\OnlinePizza.Data\OnlinePizza.Data.csproj" />
+    <Reference Include="System.Configuration" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- The integration tests rebuild the test database from the same scripts as the application -->
+    <None Include="..\..\database\01_schema.sql" Link="Sql\01_schema.sql" CopyToOutputDirectory="PreserveNewest" />
+    <None Include="..\..\database\02_seed.sql" Link="Sql\02_seed.sql" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

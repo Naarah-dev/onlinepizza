@@ -1,0 +1,57 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeFile="Site.master.cs" Inherits="SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title></title>
+    <link href="~/Content/site.css" rel="stylesheet" />
+</head>
+<body>
+    <form id="form1" runat="server">
+        <header class="topbar">
+            <div class="container topbar-inner">
+                <a class="brand" href="~/Default.aspx" runat="server">&#127829; OnlinePizza</a>
+                <nav class="nav">
+                    <asp:PlaceHolder ID="phAnon" runat="server">
+                        <a href="~/Default.aspx" runat="server">Home</a>
+                        <a href="~/Login.aspx" runat="server">Login</a>
+                        <a href="~/Register.aspx" runat="server" class="nav-cta">Register</a>
+                        <a href="~/Admin/Login.aspx" runat="server" class="nav-muted">Admin</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phCustomer" runat="server">
+                        <a href="~/Default.aspx" runat="server">Home</a>
+                        <a href="~/Menu.aspx" runat="server">Menu</a>
+                        <a href="~/MyOrders.aspx" runat="server">My orders</a>
+                        <a href="~/TrackOrder.aspx" runat="server">Track order</a>
+                        <a href="~/Feedback.aspx" runat="server">Feedback</a>
+                        <a href="~/Cart.aspx" runat="server" class="nav-cta">Cart (<asp:Literal ID="litCartCount" runat="server" />)</a>
+                        <span class="nav-user">Hi, <asp:Literal ID="litCustomerName" runat="server" /></span>
+                        <a href="~/ChangePassword.aspx" runat="server" class="nav-muted">Password</a>
+                        <a href="~/Logout.aspx" runat="server" class="nav-muted">Logout</a>
+                    </asp:PlaceHolder>
+                    <asp:PlaceHolder ID="phAdmin" runat="server">
+                        <span class="nav-sep">Admin:</span>
+                        <a href="~/Admin/Default.aspx" runat="server">Dashboard</a>
+                        <a href="~/Admin/Pizzas.aspx" runat="server">Pizzas</a>
+                        <a href="~/Admin/Orders.aspx" runat="server">Orders</a>
+                        <a href="~/Admin/SalesReport.aspx" runat="server">Sales</a>
+                        <a href="~/Admin/Feedback.aspx" runat="server">Feedback</a>
+                        <span class="nav-user"><asp:Literal ID="litAdminName" runat="server" /></span>
+                        <a href="~/Logout.aspx?who=admin" runat="server" class="nav-muted">Logout</a>
+                    </asp:PlaceHolder>
+                </nav>
+            </div>
+        </header>
+        <main class="container main">
+            <asp:Panel ID="pnlFlash" runat="server" CssClass="alert alert-success" Visible="false">
+                <asp:Literal ID="litFlash" runat="server" />
+            </asp:Panel>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+        <footer class="footer">
+            <div class="container">OnlinePizza &middot; CMU-IS 432 SMP group project (S289) &middot; Online payment is simulated &ndash; no real money is charged.</div>
+        </footer>
+    </form>
+</body>
+</html>
